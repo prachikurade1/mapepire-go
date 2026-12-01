@@ -92,7 +92,7 @@ func (s *SQLJob) Connect(server DaemonServer) error {
 	var jsonreq string
 	if server.Technique != "" {
 		jsonreq =
-			fmt.Sprintf(`{"id":"%v","type":"connect","techinque":"%v","props":"%v"}`, s.ID, server.Technique, server.Properties)
+			fmt.Sprintf(`{"id":"%v","type":"connect","technique":"%v","props":"%v"}`, s.ID, server.Technique, server.Properties)
 	} else {
 		jsonreq =
 			fmt.Sprintf(`{"id":"%v","type":"connect","props":"%v"}`, s.ID, server.Properties)
@@ -193,7 +193,7 @@ func (s *SQLJob) reconnect() bool {
 	var jsonreq string
 	if s.daemon.Technique != "" {
 		jsonreq =
-			fmt.Sprintf(`{"id":"%v","type":"connect","techinque":"%v","props":"%v"}`, s.ID, s.daemon.Technique, s.daemon.Properties)
+			fmt.Sprintf(`{"id":"%v","type":"connect","technique":"%v","props":"%v"}`, s.ID, s.daemon.Technique, s.daemon.Properties)
 	} else {
 		jsonreq =
 			fmt.Sprintf(`{"id":"%v","type":"connect","props":"%v"}`, s.ID, s.daemon.Properties)
